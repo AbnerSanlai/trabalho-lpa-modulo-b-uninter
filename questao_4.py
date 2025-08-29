@@ -24,6 +24,7 @@ def cadastrar_funcionario(id):
     print(f'Id do Funcionário: {id}')
     nome = input("Por favor  entre  com o nome do funcionário: ")
     setor = input("Por favor entre com o setor do funcionário: ")
+    # Validação do salário
     while True:
         try:
             salario = float(input("Por favor entre com o salário do funcionário: "))
@@ -31,7 +32,7 @@ def cadastrar_funcionario(id):
             print("Salário inválido. Por favor entre com um valor numérico.")
             continue
         break
-
+    # Criando o dicionário do funcionário e adicionando à lista
     funcionario = {
         "id": id,
         "nome": nome,
@@ -43,12 +44,14 @@ def cadastrar_funcionario(id):
 
 # Função que consulta funcionários por ID ou setor
 def consultar_funcionario(id,setor):
+    # Consulta por ID
     if id is not None:
         for funcionario in lista_funcionarios:
             if funcionario["id"] == id:
                 print(f"ID: {funcionario['id']}\nNome: {funcionario['nome']}\nSetor: {funcionario['setor']}\nSalário: R$ {funcionario['salario']:.2f}\n")
                 return
         print(f"Nenhum funcionário encontrado com ID {id}.")
+    # Consulta por setor
     elif setor is not None:
         encontrados = [f for f in lista_funcionarios if f["setor"].lower() == setor.lower()]
         if encontrados:
@@ -56,6 +59,7 @@ def consultar_funcionario(id,setor):
                 print(f"ID: {funcionario['id']}\nNome: {funcionario['nome']}\nSetor: {funcionario['setor']}\nSalário: R$ {funcionario['salario']:.2f}\n")
         else:
             print(f"Nenhum funcionário encontrado no setor {setor}.")
+    # Consulta todos os funcionários
     else :
         if lista_funcionarios:
             for funcionario in lista_funcionarios:
@@ -69,9 +73,11 @@ def remover_funcionario():
     while True:
         try:
             id = int(input("digite o id do funcionário a ser removido ou 0 para sair: "))
+            # Sai se o usuário digitar 0
             if id == 0:
                 print("Operação de remoção cancelada.")
                 return
+            # Procura e remove o funcionário
             for i, funcionario in enumerate(lista_funcionarios):
                 if funcionario["id"] == id:
                     del lista_funcionarios[i]
@@ -83,10 +89,11 @@ def remover_funcionario():
 
 
 print(f"Bem vindo a Empresa do Abner Sanlai Probio Carvalho")
+# Loop principal do menu
 view_main_menu = True
 view_register_menu = False
 while True:
-
+   # Mostrando o menu principal
     if view_main_menu:
         print(center_with_dashes("", WIDTH))
         print(center_with_dashes("MENU PRINCIPAL", WIDTH))
@@ -96,7 +103,7 @@ while True:
         print("3 - Remover Funcionário")
         print("4 - Encerrar Programa")
         choice = input(">> ")
-
+        # Processando a escolha do usuário
         if choice == "1":
             view_main_menu = False
             print(center_with_dashes("", WIDTH))
@@ -105,6 +112,7 @@ while True:
             view_main_menu = True
 
         elif choice == "2":
+            # Consulta de funcionários
             while True:
                 view_main_menu = False
                 print(center_with_dashes("", WIDTH))
@@ -134,6 +142,7 @@ while True:
                     break
                 else:
                     print("Opção inválida. Tente novamente.")
+        # Remoção de funcionário
         elif choice == "3":
             view_main_menu = False
             if not lista_funcionarios:
